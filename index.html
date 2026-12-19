@@ -68,7 +68,7 @@ a.mv{aspect-ratio:auto;background:none;overflow:visible}a.mv img{aspect-ratio:16
 .gig{border:1px solid var(--line);border-top:3px solid var(--sun);padding:22px;background:var(--sky)}
 .gig time{display:block;font:700 15px "Playfair Display",serif;letter-spacing:.12em;color:var(--blue)}.gig time small{display:block;font:400 13px "Noto Sans Thai",sans-serif;letter-spacing:0;color:#567}
 .gig h3{font-size:24px;margin:14px 0 4px}.gig p{margin:0;color:#345}.gig em{display:block;margin-top:10px;font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--blue);font-weight:600}
-.gig.ph{border:1.5px dashed var(--line);border-top:3px dashed var(--line);background:none;opacity:.7}
+.gig.cal{display:block;text-decoration:none}.gig.open.cal time{font:700 20px "Playfair Display","Noto Sans Thai",serif;letter-spacing:.04em;color:var(--navy)}.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;margin:12px 0 4px;text-align:center;font-size:13px;line-height:1}.cal-g b{font-weight:600;font-size:11px;color:#7a8aa6;padding-bottom:5px}.cal-g span{display:block;margin:0 auto;width:26px;height:26px;line-height:26px;border-radius:50%;color:var(--navy)}.cal-g span.p{color:#9fb0c7}.cal-g span.t{background:var(--navy);color:#fff;font-weight:600}@media(max-width:760px){.gig.cal{grid-column:1/-1;padding:16px 18px}.gig.cal time{font-size:18px}.cal-g{font-size:14px}.cal-g span{width:30px;height:30px;line-height:30px}.gig.cal em{font-size:12px}}.gig.ph{border:1.5px dashed var(--line);border-top:3px dashed var(--line);background:none;opacity:.7}
 .clients{background:#fff}.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px}
 .svc div{padding:4px 26px;border-left:1px solid var(--line)}.svc div:first-child{border:0;padding-left:0}.svc h3{font-size:22px;margin-bottom:4px}.svc p{margin:0;color:#456;font-size:15px}
 .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:36px}.logos span{display:grid;place-items:center;aspect-ratio:3/2;border:1.5px dashed var(--line);color:#89a;font-size:12px;text-align:center;padding:6px}
@@ -140,7 +140,7 @@ section.clients .logos a.slot span{width:auto;height:auto;flex:none;border:0;asp
 <div class="gigs">
 <article class="gig"><time>30 OCT 2026<small>30 ต.ค. 2569</small></time><h3>RAP DAY HALLOWEEN PARTY</h3><p>Give Me Five Ayutthaya · Rock Day Present</p><em>CHAMP · SECRET GUEST × ANALINE</em></article>
 <article class="gig"><time>11 JUL 2026<small>11 ก.ค. 2569</small></time><h3>FUN &amp; FRIEND ZONE</h3><p>Central Chiang Mai (เซ็นเฟส)</p><em>CHAMP FUNKYBURGER × ชไมพร</em></article>
-<a class="gig open" href="#contact"><time data-th="ว่างอยู่" data-en="AVAILABLE">ว่างอยู่</time><h3 data-th="งานของคุณ" data-en="Your Event">งานของคุณ</h3><p data-th="จองคิววงชไมพรไปเล่นในงานของคุณ" data-en="Book Chamaiporn for your event">จองคิววงชไมพรไปเล่นในงานของคุณ</p><em data-th="จองคิว →" data-en="BOOK NOW →">จองคิว →</em></a>
+<a class="gig open cal" href="#contact" aria-label="จองคิววงชไมพร · Book Chamaiporn"><time id="calm"></time><div class="cal-g" id="calg" aria-hidden="true"></div><em data-th="จองคิว →" data-en="BOOK NOW →">จองคิว →</em></a>
 </div>
 <p style="margin-top:28px"><a class="btn" href="#contact" data-th="จองคิวงานแสดง" data-en="Book a show">จองคิวงานแสดง</a></p>
 </div></section>
@@ -184,6 +184,18 @@ section.clients .logos a.slot span{width:auto;height:auto;flex:none;border:0;asp
 <footer><span>CHAMAIPORN PROJECT · INDEPENDENT ARTIST</span><span>Same Dream, Different Sounds — CMP</span></footer>
 
 <script>
+(function(){var TH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
+EN=['January','February','March','April','May','June','July','August','September','October','November','December'],
+WT=['อา','จ','อ','พ','พฤ','ศ','ส'],WE=['S','M','T','W','T','F','S'],
+t=document.getElementById('calm'),g=document.getElementById('calg');if(!t||!g)return;
+var n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),
+first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),i,el,html='';
+t.dataset.th=TH[m]+' '+(y+543);t.dataset.en=EN[m]+' '+y;
+t.textContent=document.documentElement.lang==='en'?t.dataset.en:t.dataset.th;
+for(i=0;i<7;i++){el=document.createElement('b');el.dataset.th=WT[i];el.dataset.en=WE[i];el.textContent=WT[i];g.appendChild(el)}
+for(i=0;i<first;i++)g.appendChild(document.createElement('span')).style.visibility='hidden';
+for(i=1;i<=days;i++){el=document.createElement('span');el.textContent=i;if(i<d)el.className='p';else if(i===d)el.className='t';g.appendChild(el)}
+})();
 const $=s=>document.querySelector(s),dlg=$('#dlg');
 let en=false;$('#lang').onclick=function(){en=!en;document.documentElement.lang=en?'en':'th';this.textContent=en?'TH':'EN';
 document.querySelectorAll('[data-th]').forEach(e=>e.textContent=en?e.dataset.en:e.dataset.th)};
