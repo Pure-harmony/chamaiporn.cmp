@@ -199,13 +199,12 @@ section.clients .logos a.slot span{width:auto;height:auto;flex:none;border:0;asp
 
 <script>
 (function(){var TH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
-EN=['January','February','March','April','May','June','July','August','September','October','November','December'],
+EN=['January','February','March','April','May','June','July','August','September','October','November','December'],THS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
 WT=['อา','จ','อ','พ','พฤ','ศ','ส'],WE=['S','M','T','W','T','F','S'],
 t=document.getElementById('calm'),g=document.getElementById('calg');if(!t||!g)return;
 var n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),
 first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),i,el,html='';
-t.dataset.th=TH[m]+' '+(y+543);t.dataset.en=EN[m]+' '+y;
-t.textContent=document.documentElement.lang==='en'?t.dataset.en:t.dataset.th;
+t.innerHTML=EN[m].slice(0,3).toUpperCase()+' '+y+'<small>'+THS[m]+' '+(y+543)+'</small>';
 for(i=0;i<7;i++){el=document.createElement('b');el.dataset.th=WT[i];el.dataset.en=WE[i];el.textContent=WT[i];g.appendChild(el)}
 for(i=0;i<first;i++)g.appendChild(document.createElement('span')).style.visibility='hidden';
 for(i=1;i<=days;i++){el=document.createElement('span');el.textContent=i;if(i<d)el.className='p';else if(i===d)el.className='t';g.appendChild(el)}
